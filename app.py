@@ -75,11 +75,25 @@ if st.button("Generate Receipt & Pay"):
 # ----------------------------
 # Admin / view data (optional)
 # ----------------------------
-with st.expander("View Purchases (Admin)"):
-    c.execute("SELECT * FROM purchases ORDER BY id DESC")
-    rows = c.fetchall()
-    if rows:
-        for r in rows:
-            st.write(f"ID: {r[0]} | Name: {r[1]} | Phone: {r[2]} | Bundle: {r[3]} | Price: ¢{r[4]} | Receipt: {r[5]}")
+# ----------------------------
+# Admin / Secured View Data
+# ----------------------------
+st.markdown("---")
+st.subheader("🔐 Admin Access")
+
+admin_pin = st.text_input("Enter Admin PIN", type="password")
+
+if st.button("Login as Admin"):
+    if admin_pin == "gerald#123":
+        st.success("Admin access granted!")
+
+        with st.expander("📋 View Purchases"):
+            c.execute("SELECT * FROM purchases ORDER BY id DESC")
+            rows = c.fetchall()
+            if rows:
+                for r in rows:
+                    st.write(f"ID: {r[0]} | Name: {r[1]} | Phone: {r[2]} | Bundle: {r[3]} | Price: ¢{r[4]} | Receipt: {r[5]}")
+            else:
+                st.info("No purchases yet.")
     else:
-        st.info("No purchases yet.")
+        st.error("Incorrect PIN! Access denied.")
